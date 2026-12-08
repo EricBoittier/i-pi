@@ -266,6 +266,7 @@ class MetatomicCoreDriver(Dummy_driver):
                     "cell_shift_c",
                 ],
                 np.column_stack([i, j, shifts]).astype(np.int32).reshape(-1, 5),
+                assume_unique=True,
             )
             pairs = metatensor.TensorBlock(
                 np.ascontiguousarray(vectors, dtype=self._dtype).reshape(-1, 3, 1),
